@@ -980,6 +980,57 @@ dialog:has(.duel) .duel h3{font-size:18px}
  .drafting.quiet #call{flex-wrap:wrap}
 }
 
+
+
+.vslink,.matchstamp,.vstitle{color:#ffad9a!important;font-weight:850;letter-spacing:.04em}
+.vslink{font-size:12px;border:1px solid #934f4e;background:#341c24;padding:4px 9px;border-radius:5px;text-decoration:none;white-space:nowrap}
+.vslink:hover{background:#5c2831;color:white!important}
+@media(min-width:951px){.drafting #modebar:has(.vslink)+#top .ribbon{padding-right:176px}}
+.pilotstatus{font-weight:720;color:#cdff76}
+.rivalturn .pilotstatus{color:#ffbb88}
+.duelwait{padding:25px 10px;text-align:center;background:linear-gradient(125deg,#2a2226,#191f2b);border-radius:8px;margin:12px 0 8px}
+.duelwait b{display:block;font:900 40px B,sans-serif;color:#ffbaa4}
+.duelwait i{display:block;max-width:250px;margin:10px auto;height:3px;background:#ff9376;transform-origin:left;animation:vsclock var(--delay) linear both}
+@keyframes vsclock{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+
+.lockcost .ifpass{color:#a9dbfb}
+#openingCase{display:block;width:100%;max-width:100%;margin:8px 0 16px;padding:11px;font-size:14px;color:#ecf7ff;background:#162334;border:1px solid #516477;border-radius:6px}
+.labsteps{border-left:2px solid var(--lime);padding-left:14px;margin:18px 0}
+.labsteps strong,.labstate{color:var(--lime)}
+#modebar .labstate{font-weight:750}
+#modebar [data-act=nextban]{border-color:#87d1ff;color:#a4dfff}
+@media(max-width:1010px){#modebar .priorcut{display:none}}
+@media(max-width:700px){.drafting #modebar:not([hidden]){gap:5px;font-size:11px}}
+/* Fixed staff seat. Turn accents identify intent, never map color. */
+.seatlabel{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:850;color:#ccff7a}
+.reverse .seatlabel{color:#ffc17c}
+.rivalturn #analysis,.rivalturn #evidence{--lime:#ffcb85}
+.rivalturn #analysis{border-color:#765034;background:linear-gradient(125deg,#231e1b,var(--panel) 64%)}
+.rivalturn #analysis h2,.rivalturn .forecast b{color:#ffcf91}
+.rivalturn #analysis .candidate.selected{--veil:#35271e;border-color:#ffbf7b}
+.rivalturn #evidence [data-act=commit]{background:#ffd091;color:#201810}
+.rivaltools{display:flex;align-items:center;gap:4px;margin:3px 0}
+.rivaltools .scenario{padding:4px 10px;background:#181b21;color:#c8d2de;font-size:12px;border:1px solid #444550;border-radius:5px}
+.rivaltools .scenario.on{background:#452f1c;color:#ffce93;border-color:#c58a50}
+.rivaltools .reply{color:#ffcf93}
+.compcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.compcards section{min-width:0}
+@media(min-width:571px){.compcards{gap:32px}.compcards section+section{position:relative}.compcards section+section:before{position:absolute;content:"";width:1px;background:#405164;left:-16px;top:1px;bottom:1px}}
+.compcards strong{display:block;font-size:15px;color:#85dcff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compcards section+section strong{color:#ffa597}
+.compcards small{font-weight:500;color:#ccd7e5}
+.compstats,.jobstrip{display:flex;gap:8px;justify-content:space-between}
+.compstats{padding-block:8px;color:#c4cedc;font-size:12px}
+.compstats b{display:block;color:#fff;font:850 32px/1.05 B,sans-serif}
+.jobstrip{font-weight:700;flex-wrap:wrap;font-size:11px;gap:4px}
+.jobstrip .hit{color:#aff8d0}
+.jobstrip .gap{color:#ffca80}
+.teamcue{font-size:13px;color:var(--lime)}
+@media(max-width:1100px){.jobstrip{display:grid;grid-template-columns:1fr 1fr}.seatlabel{display:none}}
+@media(max-width:570px){.compcards{grid-template-columns:1fr;gap:10px}.compstats b{font-size:25px}.jobstrip{display:flex}.compstats{padding-block:4px}.rivaltools .scenario{padding:4px 6px}}
+@media(max-height:660px) and (min-width:911px){.compcards{margin:6px 0 8px}.compstats{padding-block:4px}.compstats b{font-size:27px}}
+
 /* A complete draft hands the desk to the coach. The real result stays manual. */
 .turnline,.turnsplit,.forkcost{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .turnsplit{font-size:12px;color:#d8e4ee}
@@ -1073,6 +1124,104 @@ dialog:has(.duel) .duel h3{font-size:18px}
  .repcount img{width:18px;height:18px}
 }
 
+/* Compare the played responses separately from the historical sample. */
+dialog:has(.turncompare){width:min(670px,95vw);max-height:94dvh;overflow:auto}
+.turncompare header,.turncompare section{display:grid;grid-template-columns:68px 1fr 23px 1fr;align-items:center;gap:10px;padding:10px 12px}
+.turncompare header{font-size:11px;color:#acbfd4;text-transform:uppercase;letter-spacing:.09em}
+.turncompare section{background:#0b1420;border:1px solid #29394c;border-left:3px solid currentColor;border-radius:8px;margin-bottom:8px;color:#91dbff}
+.turncompare section+section{color:#ceff76}
+.turncompare span{display:flex;align-items:center;gap:8px;color:white;font-weight:700}
+.turncompare span+span{margin-top:7px}
+.turncompare i{font-style:normal;font-size:20px}
+.turncompare img.portrait{width:33px;height:33px;object-fit:cover;border-radius:6px}
+.turnfacts summary{cursor:pointer;color:#c8dbed;padding:9px 0 3px;font-size:13px}
+@media(max-width:550px){
+ dialog:has(.turncompare){padding:14px}
+ .turncompare header,.turncompare section{grid-template-columns:40px 1fr 12px 1fr;font-size:11px;gap:4px;padding:9px 5px}
+ .turncompare span{gap:4px;overflow-wrap:anywhere}
+ .turncompare img.portrait{width:21px;height:21px}
+}
+/* Historical rehearsal. The drawer owns its own space, outside the match strip. */
+.drafting #modebar:not([hidden]):not(:has(.load)){margin-left:39px;padding:3px 9px;border:0;border-radius:6px;min-height:34px;gap:9px}
+.drafting #drawer{display:grid;place-items:center;top:2px;width:31px;height:30px;padding:0}
+.drafting #drawer svg{width:21px;height:18px;display:block}
+.worlds.quiet #modebar:not([hidden]){display:flex!important}
+.worlds #modebar{background:linear-gradient(110deg,#172536,#101925 50%,#162231);box-shadow:inset 0 0 0 1px #253445}
+.worlds #modebar .lastreply{display:inline-flex;align-items:center;gap:5px;color:#c1cedd;border-left:1px solid #405062;padding-left:12px}
+.worlds #modebar .lastreply strong{color:#fff}
+.worlds #modebar .lastreply img{width:20px;height:20px;border-radius:4px;object-fit:cover}
+.worlds #modebar .mini{padding:4px 8px}
+.worlds #modebar .fill{flex:1}
+.worlds #modebar .pilotstatus{white-space:nowrap}
+dialog[open]:not(:has(.scrimintro,.duel,.scout))>button[data-act=close]{margin-top:12px;background:#182333;color:#d5e0ee;border:1px solid #40536a}
+dialog[open]:not(:has(.scrimintro,.duel,.scout))>button[data-act=close]:hover{background:#24364a}
+dialog:has(.scrimintro){width:min(568px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;margin:auto;overflow:auto;overscroll-behavior:contain;background:#101925;border:1px solid #35455a;border-radius:14px;box-shadow:0 28px 90px #0009;scrollbar-width:thin}
+dialog:has(.scrimintro)::backdrop{background:#030815ba;backdrop-filter:blur(4px)}
+dialog:has(.scrimintro) #detail>h2{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+dialog:has(.scrimintro)>button[data-act=close]{position:absolute;right:12px;top:11px;display:grid;place-items:center;width:30px;height:30px;min-height:0;padding:0;margin:0;background:#0b101d88;border:1px solid #ffffff38;color:white;border-radius:8px;font-size:0}
+dialog:has(.scrimintro)>button[data-act=close]:hover{background:#ffffff21;border-color:#fff9}
+dialog:has(.scrimintro)>button[data-act=close]:before,dialog:has(.scrimintro)>button[data-act=close]:after{content:"";position:absolute;width:15px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+dialog:has(.scrimintro)>button[data-act=close]:after{transform:rotate(-45deg)}
+.scrimintro{--pad:22px;line-height:1.3}
+.scrimhero{position:relative;overflow:hidden;padding:17px var(--pad) 20px;background:linear-gradient(115deg,#133856,#131e30 46%,#170f1c 52%,#582731)}
+.scrimhero:has(.swapped){background:linear-gradient(115deg,#582731,#170f1c 46%,#131e30 52%,#133856)}
+.scrimhero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 43%,#fff1 43% 44%,transparent 44% 55%,#fff1 55% 56%,transparent 56%),repeating-linear-gradient(115deg,#fff1 0 1px,transparent 1px 7px);mask-image:linear-gradient(90deg,#000,transparent 42%,transparent 58%,#000);opacity:.45}
+.scrimhero .matchstamp{color:#d4deed!important;font-size:11px;font-weight:730;text-transform:uppercase;letter-spacing:.13em;display:flex;gap:10px;align-items:center;justify-content:center}
+.matchstamp i{width:4px;height:4px;border-radius:100%;background:#b7c9dd}
+.scrimteams{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;margin-top:14px;--kt:#7cdaff;--t1:#ff9989}
+.scrimteams.swapped{--kt:#ff9989;--t1:#7cdaff}
+.scrimteams b{font:900 44px/1 B,sans-serif;display:block;text-transform:uppercase;color:#fff}
+.scrimteams em{font:900 italic 23px/1 B,sans-serif;color:#abbbd1;text-transform:uppercase}
+.scrimteams span{color:var(--kt);font-size:11px;display:inline-flex;align-items:center;gap:5px;letter-spacing:.09em;font-weight:800;text-transform:uppercase;margin-top:6px}
+.scrimteams div:last-child span{color:var(--t1)}
+.scrimteams span:before{content:"";height:6px;width:6px;border-radius:50%;background:currentColor}
+.scrimpulse{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:15px var(--pad);background:#0c131d;border-block:1px solid #293647}
+.statline{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:650;color:#eef5fe}
+.statline div:first-of-type{flex:1}
+.statline img.portrait{display:block;position:static;width:36px;height:36px;border-radius:7px;border:1px solid #445165}
+.statline b{font:900 28px/1 B,sans-serif;color:white;white-space:nowrap}
+.statline small{font-size:17px;color:#9eafc5;margin-left:2px}
+.statsticks{display:flex;gap:3px;margin-top:7px}
+.statsticks i{background:#2e3c50;height:4px;border-radius:2px;flex:1}
+.statsticks .lit{background:#ffa18e}
+.scrimcontrols{padding:16px var(--pad) 13px;display:grid;gap:9px}
+.scrimrow{padding:0;border:0;margin:0;min-width:0}
+.scrimrow legend{float:left;width:124px;line-height:36px;padding:0;color:#d2deef;font-size:13px;font-weight:640}
+.scrimrow>div{overflow:hidden;display:flex;gap:3px;padding:3px;border-radius:9px;background:#080f19;border:1px solid #253346}
+.scrimrow label{flex:1;position:relative;display:block;cursor:pointer;margin:0}
+.scrimrow input{position:absolute;left:0;top:0;height:1px;width:1px;opacity:0;padding:0;margin:0}
+.scrimrow label span{display:block;padding:7px 0;border-radius:5px;text-align:center;font-size:12px;font-weight:660;color:#adbed2}
+.scrimrow label:hover span{background:#1a2939;color:white}
+.scrimrow input:checked+span{background:#273a4a;color:#e5ffb5;box-shadow:inset 0 0 0 1px #647b69}
+#duelseat input[value="0"]:checked+span{color:#9be3ff;background:#12344d;box-shadow:inset 0 0 0 1px #3479a0}
+#duelseat input[value="1"]:checked+span{color:#ffbcae;background:#472431;box-shadow:inset 0 0 0 1px #ad5260}
+.scrimrow input:focus-visible+span{outline:2px solid #fff}
+.simhint{font-size:12px;color:#abbdd3;padding-left:124px}
+.scrimfooter{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px var(--pad);border-top:1px solid #293647}
+.scrimfooter span{font-size:12px;color:#afc0d7}
+.scrimfooter button{min-width:172px;min-height:42px;font-size:14px}
+@media(max-width:800px){.worlds #modebar .matchcontext{display:none}}
+@media(max-width:580px){
+ .worlds #modebar .lastreply{display:none}
+ .drafting.worlds #modebar:not([hidden]){gap:5px;padding-inline:6px}
+ .worlds #modebar .mini{font-size:11px;padding:4px 5px}
+ .scrimintro{--pad:14px}
+ .scrimteams b{font-size:clamp(26px,7.6vw,38px)}
+ .scrimhero .matchstamp{justify-content:flex-start;font-size:10px;letter-spacing:.08em}
+ .scrimpulse{grid-template-columns:1fr;gap:10px;padding-block:12px}
+ .statline img.portrait{width:30px;height:30px}
+ .scrimrow legend{float:none;width:auto;line-height:1.4;margin:0 0 4px}
+ .scrimrow label span{font-size:11px;padding:9px 0}
+ .simhint{padding:0}
+ .scrimfooter{flex-direction:column-reverse;gap:9px}
+ .scrimfooter button{width:100%}
+}
+@media(max-height:480px) and (min-width:581px){
+ .scrimhero,.scrimcontrols,.scrimpulse,.scrimfooter{padding-block:9px}
+ .scrimteams{margin-top:6px}
+ .scrimteams b{font-size:34px}
+ .scrimcontrols{gap:5px}
+}
 #voicekey,.radiointro .primary,.levels{display:inline-flex;align-items:center;justify-content:center;gap:5px}#voicekey{color:var(--lime,#cfff70)}#linein[hidden],#linein button[hidden]{display:none!important}#linein{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:14px;background:#14202e;color:#fff;z-index:55;box-shadow:0 10px 50px #000c;border:1px solid #bfff68;width:max-content;max-width:96vw;font-size:15px}#vohint{color:#bcd1e5;font-size:13px}#linein .primary{padding:7px 12px}.levels{color:#caff75}.levels i{width:34px;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 5px);clip-path:inset(0 calc(95% - var(--level,0) * 95%) 0 0)}.radiointro small,.radiointro h3{color:#caff75}.radiointro h3{font-size:28px;margin:12px 0}.radiointro .primary{margin:4px 0 16px}.onair #voicekey{background:#caff75;color:#101c2a}@media(max-width:810px){#voicekey span{display:none}#linein{flex-wrap:wrap;justify-content:center;gap:8px;bottom:62px}#vohint{width:100%;text-align:center}}</style></head>
 <body>
 <header id="mainnav"><div class="brand"><svg width="38" height="34" viewBox="0 0 42 34"><path fill="currentColor" d="M2 2h38l-4 7H5zm6 11h24l-4 7H11zm6 11h12l-6 10z"/></svg>FIFTH</div><nav id="steps" aria-label="Series workflow"></nav><div class="fill"></div><span class="status">Practice · fictional teams</span><button id="voice" data-act="voice" aria-label="Sound settings">Sound</button><details id="tools"><summary aria-label="Series tools">•••</summary><div><button data-act="export">Save plan</button><button data-act="import">Open plan</button><button data-act="explain">How it works</button><hr><button data-act="clear">Clear draft</button><button data-act="demo">Game 3 example</button><button data-act="new">New series</button></div></details><input type="file" id="file" accept=".json" hidden></header>
@@ -1476,9 +1625,282 @@ function scoutHTML({games = [], teams, focus = 1, roles, catalog, portrait, sour
     '<p class="scout-note">First rotation counts the team’s first three picks per game, including games where a champion was unavailable in the denominator. Duo roles use primary champion labels. Map side and pick order are independent. Patterns are descriptive, not estimates of ban impact.</p></section>'
 }
 ;return scoutHTML})();
+
+// Worlds 2025, patch 25.20. The finals rows are blue bans, blue picks,
+// red bans and red picks in team order. See specs/t1.md for sources.
+const finalGames=[["Bard","Neeko","Yunara","Alistar","Renata Glasc","Wukong","Rumble","Ryze","Ashe","Braum","Azir","Orianna","Yone","Ezreal","Sivir","Taliyah","Varus","Xin Zhao","Poppy","Ambessa"],
+["Bard","Trundle","Caitlyn","Alistar","Galio","Neeko","Vi","Rek'Sai","Ezreal","Mel","Azir","Orianna","Yunara","Yone","Kai'Sa","Sion","Jarvan IV","Sivir","Lulu","Sylas"],
+["Yone","Trundle","Pantheon","Zoe","Cassiopeia","Yunara","Rakan","Renekton","Viktor","Viego","Bard","Azir","Orianna","Lillia","Galio","Alistar","Dr. Mundo","Corki","K'Sante","Syndra"],
+["Yone","Pantheon","Ziggs","Ornn","Yorick","Kalista","Nocturne","Renata Glasc","Anivia","Gragas","Bard","Azir","Orianna","Galio","Hwei","Trundle","Caitlyn","Cassiopeia","Tahm Kench","Mordekaiser"],
+["Bard","Draven","Ornn","Kai'Sa","Jhin","Ziggs","Yorick","Nautilus","Sejuani","Smolder","Azir","Orianna","Yone","Maokai","Skarner","Pantheon","Galio","Camille","Miss Fortune","Leona"]]
+function worldsFinals(){
+ const prior=[]
+ return finalGames.map((row,index)=>{
+   const first=[1,1,0,0,1][index]
+   const teams=[0,1].map(i=>{
+     const t1=i===first
+     const picks=row.slice(i*10+5,i*10+10)
+     const mid=['Taliyah','Sylas','Viktor','Anivia','Galio'][index]
+     return {name:t1?'T1':'KT Rolster',side:i?'red':'blue',won:[true,false,false,true,true][index]===t1,
+       bans:row.slice(i*10,i*10+5),picks,players:t1?[{champ:mid,name:'Faker'}]:[]}
+   })
+   const steps=teams.map(()=>({ban:0,pick:0}))
+   const moves=sequence.map(({team,kind})=>teams[team][kind+'s'][steps[team][kind]++])
+   const game={day:'2025-11-09',number:index+1,patch:'25.20',prior:prior.slice(),moves,teams}
+   prior.push(...teams.flatMap(t=>t.picks))
+   return game
+ })
+}
+// Semifinal facts are phase groups only. Never infer order within a pair.
+const semifinals=[
+ [['Yone','Yunara','Sion'],['Orianna','Xin Zhao','Varus'],['Ambessa','Neeko'],['Mordekaiser','Rakan']],
+ [['Bard','Yone','Yunara'],['Galio','Neeko','Camille'],['Alistar','Qiyana'],['Jarvan IV',"Kai'Sa"]],
+ [['Azir','Yone','Yunara'],['Sion','Pantheon','Mel'],['Ezreal','Ziggs'],['Ashe','Renata Glasc']]
+]
+const worldsSample=worldsFinals()
+const practiceProfile=semifinals.concat(worldsSample.map(g=>{
+ const t=g.teams.find(x=>x.name==='T1')
+ return [t.bans.slice(0,3),t.picks.slice(0,3),t.bans.slice(3),t.picks.slice(3)]
+}))
+const midPool=['Orianna','Galio','Mel','Taliyah','Sylas','Viktor','Anivia','Galio']
+function rivalBoard(s,m){
+ const a=m.action
+ // Keep the Worlds rehearsal separate from later additions to the catalog.
+ const released=c=>c.name!=='Zaahen'&&c.name!=='Locke'
+ const all=m.all.filter(released)
+ const open=new Set(all.filter(c=>c.usable.length).map(c=>c.name))
+ m={...m,all,available:m.available.filter(c=>released(c)&&(a?.kind!=='pick'||open.has(c.name)))}
+ if(!a)return m
+ const ban=a.kind==='ban'
+ const seat=a.team
+ const choices=[]
+ for(const c of m.all){
+   if(!c.usable.length)continue
+   const n=c.name
+   const phase=practiceProfile.filter(row=>row[a.phase].includes(n)).length
+   const games=practiceProfile.filter(row=>row[ban?0:1].includes(n)||row[ban?2:3].includes(n)).length
+   const mid=midPool.filter(x=>x===n).length
+   const entries=[]
+   const signal=(value,reason)=>{if(value)entries.push({value,reason})}
+   if(seat){
+     signal(.105*phase,phase+'/8 T1 drafts · same phase')
+     signal(.044*games,games+'/8 T1 drafts · '+a.kind)
+     if(!ban&&mid&&c.usable.includes(2))signal(.061*mid,'Faker · '+mid+'/8 mid picks')
+     if(!ban&&c.opposition.count&&c.self)signal(.042,'Take a shared option')
+     if(ban&&c.row.count)signal(.074,'Targets a KT finals pick')
+   }else{
+     if(ban&&mid&&c.usable.includes(2))signal(.068*mid,'Faker · '+mid+'/8 mid picks')
+     if(!ban&&games&&c.self)signal(.045,'Contested · T1 played it')
+     if(c.row.count){
+       const who=ban?'T1':'KT Rolster'
+       const g=worldsSample.find(g=>g.teams.find(t=>t.name===who).picks.includes(n))
+       signal(.069,(ban?'Deny T1':'KT comfort')+' · final G'+g.number)
+     }
+   }
+   if(!c.row.count&&!games&&!entries.length&&m.ranked.length>2)continue
+   const profile=entries.reduce((v,x)=>v+x.value,0)
+   choices.push({...c,profile,profileWhy:entries.sort((x,y)=>y.value-x.value)[0]?.reason||'Role fit',value:c.value+profile})
+ }
+ if(!choices.length){
+   for(const c of all)if(c.usable.length)choices.push({...c,profile:0,profileWhy:'Role fit only'})
+ }
+ return {...m,ranked:choices.sort((a,b)=>b.value-a.value),worlds:true}
+}
+// Draw only among close legal candidates. The random draw is confined to
+// the actual opponent move, never to advice or counterfactual comparisons.
+function rivalChoice(m,style,roll){
+ if(m.action?.team!==1||!m.ranked.length)return null
+ const score=c=>c.priority??c.value
+ const top=score(m.ranked[0])
+ if(style==='first')return m.ranked[0]
+ const width=style==='wide' ? .35:.21
+ const shortlist=m.ranked.slice(0,style==='wide'?6:4).filter(c=>top-score(c)<=width)
+ const weights=shortlist.map(c=>Math.exp((score(c)-top)/(width*.56)))
+ let needle=roll*weights.reduce((a,b)=>a+b,0)
+ for(const [i,entry] of shortlist.entries())if((needle-=weights[i])<=0)return entry
+ return shortlist.at(-1)
+}
+
+const worldsMode=Boolean(globalThis.fifthData&&location.hash==='#t1')
+let sparring=false,duelSpeed=2400,duelStyle='adaptive',duelTimer=0
+function t1Active(){return worldsMode&&sparring&&view==='draft'&&model?.action?.team===1}
+function haltRival(){
+ clearTimeout(duelTimer);duelTimer=0;sparring=false
+}
+function rivalIntro(){
+ haltRival()
+ const s=plans[focus],busy=s.moves.length>0
+ const group=(id,label,options,value)=>'<fieldset class="scrimrow" id="'+id+'"><legend>'+label+'</legend><div>'+options.map(([v,caption,hint])=>'<label title="'+hint+'"><input type="radio" name="'+id+'" value="'+v+'" '+(String(value)===String(v)?'checked':'')+'><span>'+caption+'</span></label>').join('')+'</div></fieldset>'
+ const probe=(name,n,desc)=>'<div class="statline">'+pic(name)+'<div><span>'+desc+'</span><div class="statsticks" aria-hidden="true">'+Array.from({length:8},(_,i)=>'<i class="'+(i<n?'lit':'')+'"></i>').join('')+'</div></div><b>'+n+'<small>/8</small></b></div>'
+ const left=practiceProfile.filter(row=>row[0].includes('Yone')||row[2].includes('Yone')).length
+ const right=midPool.filter(n=>n==='Galio').length
+ dialog('Draft against T1','<div class="scrimintro">'+
+ '<div class="scrimhero"><div class="matchstamp">Worlds 2025 <i></i> Fearless Bo'+s.bestOf+'</div>'+
+ '<div class="scrimteams"><div><b>KT Rolster</b><span>You</span></div><em>vs</em><div><b>T1</b><span>AI rival</span></div></div></div>'+
+ '<div class="scrimpulse">'+probe('Yone',left,'T1 banned Yone')+probe('Galio',right,'Faker picked Galio')+'</div>'+
+ '<div class="scrimcontrols">'+
+ (!busy?group('duelseat','Your side',[[0,'Blue · first pick','Pick first as KT'],[1,'Red · second pick','T1 opens the draft']],s.first):'')+
+ group('duelstyle','T1 strategy',[['adaptive','Adaptive','Vary close choices'],['first','Repeatable','Always take the top response'],['wide','Explore','Sample a wider pool']],duelStyle)+
+ group('duelspeed','T1 turn time',[[900,'0.9 s','Fast rehearsal'],[2400,'2.4 s','Standard rehearsal'],[5000,'5 s','More time to read']],duelSpeed)+
+ '<div class="simhint" aria-live="polite"></div></div>'+
+ '<div class="scrimfooter"><span>Independent simulation · 8 T1 drafts</span>'+button('duelstart',(busy?'Resume':'Start')+' vs T1　→','primary','autofocus')+'</div></div>')
+ const hint=()=>{
+   const root=$('detail')
+   const strategy=root.querySelector('[name=duelstyle]:checked').value
+   root.querySelector('.simhint').textContent=({adaptive:'T1 varies its replies among close choices.',first:'T1 always plays its highest-ranked move.',wide:'T1 tests a wider range of playable options.'})[strategy]
+   root.querySelector('.scrimteams').classList.toggle('swapped',(root.querySelector('[name=duelseat]:checked')?.value??String(s.blue))==='1')
+ }
+ $('detail').querySelector('.scrimintro').addEventListener('change',hint)
+ hint();hydrate()
+}
+function duelBar(zone,s){
+ const a=turn(s),away=a?.team===1
+ const history=timeline(s),last=history.at(-1)
+ const retry=!away&&ending[focus]===null&&history.some(x=>x.team===0)
+   ?button('duelretry','↶ Retry in '+(focus?'A':'B'),'mini','title="Retry your last call in the other plan. Keep this line intact."'):''
+ const move=last?.team===1?'<span class="lastreply">T1 '+(last.kind==='ban'?'banned':'picked')+' '+pic(last.name)+'<strong>'+safe(last.name)+'</strong></span>':''
+ zone.innerHTML='<b class="vstitle">VS T1</b><span class="matchcontext">Worlds 2025 · simulation</span>'+move+'<span class="fill"></span>'+retry+
+  (a?'<span class="pilotstatus">'+(sparring?(away?'T1 to '+a.kind:'Your '+a.kind):'AI paused')+'</span>'+
+   button('duelswitch',sparring?'Pause AI':'Resume AI','mini')+button('duelsetup','Settings','mini'):'<strong>Draft review</strong>')
+}
+function decideRival(){
+ clearTimeout(duelTimer)
+ if(!t1Active())return
+ const plan=plans[focus],at=plan.moves.length
+ duelTimer=setTimeout(()=>{
+   if(!t1Active()||plan!==plans[focus]||plan.moves.length!==at)return
+   if(document.hidden||document.querySelector('dialog').open||showPast||document.body.classList.contains('navopen')){
+     haltRival();show();return
+   }
+   const choice=rivalChoice(model,duelStyle,Math.random())
+   if(!choice){haltRival();show();return}
+   automatic=true
+   try{selected=choice.name;preferredLane=null;change('commit')}finally{automatic=false}
+ },duelSpeed)
+}
+function duelControl(k,s){
+ if(k==='duelretry'){
+   const cut=timeline(s).findLastIndex(x=>x.team===0),other=1-focus
+   if(cut<0||turn(s)?.team===1||ending[focus]!==null)return true
+   if(plans[other]&&!confirm('Replace the other plan? This line will stay intact.'))return true
+   const fork=structuredClone(s)
+   fork.moves.length=cut
+   if(fork.timing)fork.timing=fork.timing.slice(0,cut)
+   for(const name of Object.keys(fork.pins||{}))if(!fork.moves.includes(name))delete fork.pins[name]
+   if(listening)closeLine()
+   clearLock();focus=other;redo[focus]=[];swap(fork);return true
+ }
+ if(k==='commit'&&selected&&!model.available.some(c=>c.name===selected)){
+   selected='';preferredLane=null;show()
+   dialog('Choose another champion','<p>That option is unavailable. Check the open roles and the Worlds 2025 pool.</p>')
+   return true
+ }
+ if(k==='duelsetup'){rivalIntro();show();return true}
+ if(k==='duelstart'){
+   const choice=id=>$('detail').querySelector('input[name="'+id+'"]:checked')?.value
+   duelStyle=choice('duelstyle');duelSpeed=Number(choice('duelspeed'))
+   if($('duelseat'))s.blue=s.first=Number(choice('duelseat'))
+   document.querySelector('dialog').close()
+   sparring=true;pace.drive='manual';view='draft';selected='';preferredLane=null;show();return true
+ }
+ if(k==='duelswitch'){
+   if(sparring)haltRival()
+   else{sparring=true;pace.drive='manual';showPast=false}
+   selected='';show();return true
+ }
+ if(t1Active()&&!automatic&&(['commit','phoneconfirm','reply','listen','micconfirm','likely','pressure'].includes(k)||k.startsWith('see-')||k.startsWith('lane-')))return true
+ if(['undo','redo','clear','demo','new','menu','branch','blue','first','format','tab-0','tab-1','locked','import','pace','go-prepare','go-adjust','game-review'].includes(k)&&sparring){
+  haltRival();show()
+ }
+ return false
+}
+if(worldsMode)document.addEventListener('visibilitychange',()=>{if(document.hidden&&sparring){haltRival();show()}})
+
 // Rewind the latest complete Cloud9 Game 4 to an unresolved opening ban.
 // Series context is visible, but the training sample stops before this day.
 let blind=null
+
+// A case only exposes its own draft prefix. The day is the strict upper bound
+// for every learned feature. No final score or later draft move enters the case.
+function openingCases(games,home){
+ const out=[]
+ for(const [id,g] of games.entries()){
+   const first=g.teams.findIndex(t=>t.name===home)
+   if(first<0||g.number<1||g.number>5||g.moves.length!==20)continue
+   const opponent=g.teams[1-first].name
+   const before=games.filter(x=>x.day<g.day)
+   if(before.length<10||![home,opponent].every(n=>before.some(x=>x.teams.some(t=>t.name===n))))continue
+   const past=[]
+   for(let k=0;k<g.number-1;k++){
+     const used=g.prior.slice(k*10,k*10+10)
+     const earlier=games.filter(x=>x.day===g.day&&x.number===k+1&&
+       x.teams.every(t=>[home,opponent].includes(t.name))&&x.teams.flatMap(t=>t.picks).every(n=>used.includes(n)))
+     if(earlier.length!==1)break
+     const x=earlier[0]
+     past.push({first:Number(x.teams[0].name!==home),win:Number(!x.teams.find(t=>t.name===home).won),
+       picks:x.teams.flatMap(t=>t.picks),bans:[home,opponent].map(n=>x.teams.find(t=>t.name===n).bans.slice())})
+   }
+   if(past.length!==g.number-1)continue
+   const blue=Number(g.teams[first].side==='red')
+   const initial={...setup(false),first,blue,past}
+   try{assertPlan({...initial,moves:g.moves.slice(0,7)})}catch{continue}
+   out.push({id,day:g.day,home,opponent,initial,bans:g.moves.slice(0,6),opener:g.moves[6],patch:g.patch,priorCount:before.length})
+ }
+ return out.sort((x,y)=>y.day.localeCompare(x.day)||x.id-y.id)
+}
+function sameOpening(s,e){
+ return s.past.length===e.initial.past.length&&s.first===e.initial.first&&s.blue===e.initial.blue&&
+   s.past.every((g,i)=>g.picks.join('|')===e.initial.past[i].picks.join('|'))&&
+   s.moves.slice(0,6).every((n,i)=>e.bans[i]===n)
+}
+function openingPicker(){
+ const cases=openingCases(allGames,teams[0])
+ if(!cases.length){dialog('Opening lab','<p>No eligible games for this team. Choose a team with earlier matches.</p>');return}
+ const preferred=blind?.event||cases.find(e=>e.initial.blue===0&&e.initial.first===0)||cases[0]
+ const options=cases.map(e=>'<option value="'+e.id+'" '+(preferred.id===e.id?'selected':'')+'>'+safe(e.day)+' · G'+(e.initial.past.length+1)+' vs '+safe(e.opponent)+' · '+(e.initial.blue?'Red':'Blue')+' · '+(e.initial.first?'2nd':'1st')+' pick</option>').join('')
+ dialog('Opening lab · '+safe(teams[0]),'<p>'+(practice?'Practice · fictional teams and bans':'GRID · recorded professional drafts')+' · '+cases.length+' games</p><label for="openingCase">Choose the matchup</label><select id="openingCase">'+options+'</select>'+
+ '<div class="labsteps"><strong>01　Read the bans</strong><p>Check both boards before revealing each ban. A different choice starts a what-if line.</p><strong>02　Make the first pick</strong><p>Or load both teams’ six recorded bans at once. Lock a pick before checking the original opener.</p></div>'+
+ '<p>Uses earlier dates only. Prior picks stay retired. Continuing past this game uses a practice Bo5. This replaces both plans.</p><div class="row">'+button('openstep','Start at ban 1','outline')+button('opensix','Load six bans →','primary')+'</div>')
+}
+function openCase(id,step){
+ const event=openingCases(allGames,teams[0]).find(x=>x.id===id)
+ if(!event)return
+ if((plans[1]||plans[0].notes||plans[0].moves.length||plans[0].past.length||plans[0].coach?.approved)&&!confirm('Replace the current plans with this opening? Save first to keep your work.'))return
+ document.querySelector('dialog').close()
+ const initial=structuredClone(event.initial)
+ if(!step)initial.moves=event.bans.slice()
+ blind={day:event.day,at:0,event,reveal:false}
+ teams[1]=event.opponent
+ dataOptions.patch='All patches';dataOptions.round='All games'
+ plans=[initial,null];focus=0;redo=[[],[]];ending=[null,null];pending=null;view='draft';quiet=false
+ clearLock();recalc();swap(initial)
+}
+function labLabel(zone,s,e){
+ const same=sameOpening(s,e),n=s.moves.length
+ const status=!same?'What-if · changed draft':n<6?n+'/6 recorded bans':'6 recorded bans'
+ const step=same&&n<6?button('nextban','Play recorded ban','mini')+button('restbans','Load all six','mini'):''
+ const check=same&&n>6?(blind.reveal?'<strong>Original pick · '+safe(e.opener)+'</strong>':button('checkpick','Reveal first pick','mini')):''
+ zone.innerHTML='<b>'+(practice?'Practice':'GRID')+' · '+safe(e.day)+' · G'+(e.initial.past.length+1)+'</b><span class="labstate">'+status+'</span><span class="priorcut">'+e.priorCount+' earlier games · '+safe(e.patch)+'</span><span class="fill"></span>'+step+check+button('openings','Other game','mini')+button('exitblind','Exit','mini')
+}
+function labAction(key,s){
+ if(key==='openings'){openingPicker();return true}
+ if(key==='openstep'||key==='opensix'){openCase(Number($('openingCase').value),key==='openstep');return true}
+ const e=blind?.event
+ if(!e||!sameOpening(s,e))return false
+ if(key==='checkpick'&&s.moves.length>6){blind.reveal=true;rehearsalLabel();return true}
+ if((key==='nextban'||key==='restbans')&&s.moves.length<6){
+   if(key==='nextban'){
+     showPast=false;selected=e.bans[s.moves.length];change('commit')
+   }else{
+     const timing=s.moves.map((_,i)=>s.timing?.[i]??null)
+     while(timing.length<6)timing.push(null)
+     redo[focus]=[];clearLock();swap({...s,timing,moves:e.bans.slice()})
+   }
+   return true
+ }
+ return false
+}
+
 function historical(){
  const choices=allGames.filter(g=>g.number===4&&g.teams.some(t=>t.name===homeOrg))
  for(const g of choices.reverse()){
@@ -1514,10 +1936,12 @@ function rehearsalLabel(){
  const zone=document.getElementById('modebar')
  if(!privateDB){zone.hidden=true;return}
  zone.hidden=false
+ if(worldsMode){duelBar(zone,plans[focus]);return}
  if(!blind){
-   zone.innerHTML=button('blind','Try Game 4　↗','load')
+   zone.innerHTML=referenceMode?button('blind','Try Game 4　↗','load'):'<a class="vslink" href="#t1" target="_blank" rel="noopener">vs T1</a>'+button('openings','Opening lab ↗','load')
    return
  }
+ if(blind.event){labLabel(zone,plans[focus],blind.event);return}
  const pick=plans[focus].past.length>3||plans[focus].moves[blind.at]
  zone.innerHTML='<b>'+(practice?'Sample ':'')+'G4 • '+safe(blind.day)+'</b><span>'+(plans[focus].past.length*10)+' retired · Evidence before this date only</span><span class="fill"></span>'+
   (blind.reveal?'<span>Recorded ban　<strong>'+safe(blind.actual)+'</strong></span>':button('reveal','Reveal recorded ban','mini',pick?'':'disabled title="Confirm a ban first"'))+button('exitblind','Exit rehearsal','mini')
@@ -1551,24 +1975,46 @@ function compareBranches(){
    (a.past.length<a.bestOf-1?'<div><small>Next game reserve</small><strong>'+before.both[target][c.r].left.length+' → '+after.both[target][c.r].left.length+'</strong></div>':'')+'</div><p>'+(options.join(' · ')||'No qualifying options')+'</p>'+
     '<h4>First three picks · '+subset.length+(subset.length===1?' game':' games')+'</h4><div class="chips">'+(chips||'No remaining observations')+'</div></section>'
  }).join('')
+ if(worldsMode&&action.team===0){
+   const lines=plans.map((p,k)=>{
+     const moves=timeline(p).slice(i)
+     const ours=[],theirs=[]
+     for(const move of moves){
+       if(move.team===0&&theirs.length)break
+       const target=move.team===0?ours:theirs
+       target.push('<span>'+pic(move.name)+safe(move.name)+'</span>')
+     }
+     return '<section><b>Plan '+(k?'B':'A')+'</b><div>'+ours.join('')+'</div><i aria-hidden="true">→</i><div>'+
+       (theirs.join('')||'<small>Pending</small>')+'</div></section>'
+   }).join('')
+   dialog('What changed at move '+(i+1)+'?',
+    '<div class="turncompare"><header><b></b><b>Your '+action.kind+'</b><i></i><b>T1 reply</b></header>'+lines+
+    '</div><details class="turnfacts"><summary>Role depth &amp; finals history</summary><p>Counts stop at the first difference and use primary roles. Bans expire after this game.</p><div class="forkview">'+rows+'</div></details>')
+   hydrate();return
+ }
  dialog('Move '+(i+1)+' · '+safe(teams[action.team])+' to '+action.kind,
   '<p>Both plans start from the same position. Later moves are excluded. Counts use primary roles.</p><div class="forkview">'+rows+'</div>'+
   '<p>Available openers in games where '+(ban?'the opponent banned the named champion. Bans expire after this game.':'this team picked the named champion. Picks stay retired.')+' The order varied. These counts show association only.</p>')
  hydrate()
 }
 function activeContext(){
- return {teams:[...teams],patch:dataOptions.patch,round:dataOptions.round,day:blind?.day||null}
+ return {teams:[...teams],patch:dataOptions.patch,round:dataOptions.round,day:blind?.day||null,opening:blind?.event?.id}
 }
 function restoreContext(context){
  if(!privateDB||!context)return
  if(!Array.isArray(context.teams)||context.teams.length!==2||new Set(context.teams).size!==2||!context.teams.every(n=>orgs.includes(n)))throw Error('Team mismatch')
  if(!['G1–2','G3+','All games'].includes(context.round)||!(context.patch==='All patches'||allGames.some(g=>g.patch===context.patch)))throw Error('Filter mismatch')
- blind=null
- if(context.day){
+ let restored=null
+ if(context.opening!=null){
+   const event=openingCases(allGames,context.teams[0]).find(x=>x.id===context.opening&&x.day===context.day&&x.opponent===context.teams[1])
+   if(!event)throw Error('Unavailable opening')
+   restored={day:event.day,at:0,event,reveal:false}
+ }else if(context.day){
   const event=historical()
   if(!event||event.g.day!==context.day)throw Error('Unavailable rehearsal')
-  blind={day:context.day,actual:event.g.moves[event.moves.length],at:event.moves.length,reveal:false}
+  restored={day:context.day,actual:event.g.moves[event.moves.length],at:event.moves.length,reveal:false}
  }
+ blind=restored
  teams.splice(0,2,...context.teams)
  dataOptions.round=context.round;dataOptions.patch=context.patch
  recalc()
@@ -1578,7 +2024,7 @@ function restoreContext(context){
 
 
 const privateDB=globalThis.fifthData
-const practice=Boolean(privateDB?.synthetic)
+const practice=worldsMode||Boolean(privateDB?.synthetic)
 const referenceMode=practice&&location.hash==='#reference'&&Boolean(privateDB.referencePolicy)
 const images=new Map()
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -1631,7 +2077,7 @@ function hydrate(){
    img.src=src
  }
 }
-const allGames=privateDB?.games||[]
+const allGames=worldsMode?worldsSample:privateDB?.games||[]
 const orgs=[...new Set(allGames.flatMap(g=>g.teams.map(t=>t.name)))].sort()
 if(orgs.some(n=>/[<>&"]/.test(n)))throw Error('Unsafe label')
 const homeOrg=orgs.find(n=>/cloud9/i.test(n))||orgs[0]
@@ -1647,11 +2093,16 @@ function recalc(){
  graph=buildGraph(filtered,teams)
  paceData=intervals(filtered)
  phaseHistory=historyIndex(filtered,teams)
- weightsNow=(referenceMode?privateDB.referencePolicy:privateDB.policy)?.[blind?.day||'latest']
+ weightsNow=worldsMode?null:(referenceMode?privateDB.referencePolicy:privateDB.policy)?.[blind?.day||'latest']
 }
-function currentModel(s){return privateDB?prioritize(s,withPolicy(liveModel(s,graph,referenceMode),s,phaseHistory,weightsNow)):analyze(s)}
+function currentModel(s){
+ if(!privateDB)return analyze(s)
+ const poolModel=liveModel(s,graph,referenceMode)
+ const m=prioritize(s,worldsMode?rivalBoard(s,poolModel):withPolicy(poolModel,s,phaseHistory,weightsNow))
+ return referenceMode?m:anticipate(s,coachingBoard(s,m),currentModel)
+}
 function teamMenu(i){
- if(!privateDB||blind)return nameOf(i)
+ if(!privateDB||blind||worldsMode)return nameOf(i)
  return '<select class="org t'+i+'" aria-label="'+(i?'Opponent':'Our team')+'" data-set="'+i+'">'+orgs.map(n=>'<option '+(teams[i]===n?'selected':'')+' '+(teams[1-i]===n?'disabled':'')+'>'+safe(n)+'</option>').join('')+'</select>'
 }
 function options(k,items){
@@ -1660,16 +2111,17 @@ function options(k,items){
 function battle(i){
  if(!privateDB)return
  const dialogEl=document.querySelector('dialog')
- document.getElementById('detail').innerHTML='<h2>Battle plan</h2>'+scoutHTML({games:filtered,teams,focus:i,roles,catalog,portrait:name=>pic(name),source:(practice?'Simulated · ':'LCS 2026 · GRID · ')+dataOptions.round,patch:dataOptions.patch})
+ document.getElementById('detail').innerHTML='<h2>Battle plan</h2>'+scoutHTML({games:filtered,teams,focus:i,roles,catalog,portrait:name=>pic(name),source:(worldsMode?'Worlds final · 2025 · ':practice?'Simulated · ':'LCS 2026 · GRID · ')+dataOptions.round,patch:dataOptions.patch})
  hydrate()
  if(!dialogEl.open)dialogEl.showModal()
  dialogEl.scrollTop=0
 }
 function sourceNote(){
+ if(worldsMode)return dialog('How T1 responds','<p>KT vs T1 · patch 25.20 · independent rehearsal. The graph uses the five finals drafts. T1 priorities include the semifinal and final, with extra weight for actions observed in this phase, picks shared by both teams and Faker’s mid pool. Adaptive mode samples up to four close choices. Explore samples up to six. Repeatable always takes the leader.</p><p>The selected players and results are historical. Each move in this room is a simulation. The sample is small and cannot represent current strategy.</p><p><a href="https://leaguerecords.com/es/championships/worlds/2025/40/1" target="_blank" rel="noopener">Semifinal drafts</a> · <a href="https://leaguerecords.com/championships/worlds/2025/41/1" target="_blank" rel="noopener">Final drafts</a></p>')
  const a=privateDB.audit
  dialog('How to read the evidence',(practice?'<p>'+(referenceMode?'Reference model · team picks only. The reference run uses the previous role list and the 70/30 scoring blend. The following describes the current model.':'Current model · league and series. The film shows an earlier practice run.')+' <a href="'+(referenceMode?'#current':'#reference')+'" target="_blank" rel="noopener" style="color:#adf374">Open '+(referenceMode?'current':'reference')+' model in a new tab</a></p>':'')+(practice?'<p>All '+a.count+' drafts, teams, outcomes and player identities are generated for practice. No GRID match data is included.</p>':'<p>Private hackathon analysis · GRID LCS 2026 · '+a.seriesFiles+' series files, '+a.sessions+' sessions, '+a.count+' complete games. '+(a.excluded.invalidSession||0)+' invalid session excluded. Team names use the latest label per ID. Different rosters can contribute to the same team.</p>')+
  '<p>Drafts are rehearsals. Use the keyboard, mouse or an English voice command. The sample draft is hypothetical. Open means the champion was not used earlier in the series, banned in phase one or taken before this team’s first pick. Priority points measure draft preference. The top three show the gap to the leader. A margin under one point is flagged as close. This is a display convention. The ranking estimates draft choices, not match results.</p>'+
- '<p>Local pick and ban models learn from draft choices by date. In a blind rehearsal, training and scouting stop before that day. The engine can see the picks and bans of completed games in the series and the current moves up to this turn. Filters narrow the input observations. The weights are shared across patches. Each phase has its own adjustment. Priority combines 90% of the model logit divided by eight and 10% of the base score, then adds your coaching preferences. With fewer than ten training games we use the base score.</p>'+
+ '<p>Local pick and ban models learn from draft choices by date. In a blind rehearsal, training and scouting stop before that day. The engine can see the picks and bans of completed games in the series and the current moves up to this turn. Filters narrow the input observations. The weights are shared across patches. Each phase has its own adjustment. Priority combines 90% of the model logit divided by eight and 10% of the base score, then adds your coaching preferences. Your board also rewards missing jobs, role scarcity, protection against engage and repeated pairs. Bans target early picks while discounting shared comfort. Rival History shows the unmodified model. Best reply adds the same tactical rules from their seat, without your staff preferences. When the opponent moves next, two alternative lines project their replies. If delaying a pick would lose it before your next pick, or they would pick your ban, its priority rises by 6.5 points. This is a staff heuristic for a specific scenario. With fewer than ten training games we use the base score.</p>'+
  '<p>Base coefficients are 57% team and player comfort, 20% ally results, 16% versus results and 16% role scarcity. Other-team comfort contributes +9% on picks or −21% on bans. Coefficients are heuristic. Pair outcomes use league games and eight neutral prior games. Associations alone do not establish matchups or a causal advantage.</p>'+
  '<p>A legal role fit with a prior team pick or two league appearances (picks or bans) can enter the shortlist. A league-only option carries a caution. Known pool counts primary roles with at least two picks for samples of 15+ games, one otherwise. Role assignments are analyst assumptions. Shortlists respect flexible lanes. A coach may choose an off-role champion manually. Use the timer for rehearsal only. Data is restricted to hackathon use.</p>')
 }
@@ -1683,7 +2135,7 @@ function switchArt(){
 function filtersOn(){
  if(privateDB){
   if(onlineArt)$('tools').querySelector('div').insertAdjacentHTML('afterbegin',button('art',useStaticArt?'Use role badges':'Load Riot portraits','','title="Optional static images from Riot Data Dragon"'))
-  document.querySelector('.status').textContent=practice?(referenceMode?'Practice · reference model':'Practice · fictional teams'):'LCS 2026 · GRID'
+  document.querySelector('.status').textContent=worldsMode?'Worlds 2025 · simulation':practice?(referenceMode?'Practice · reference model':'Practice · fictional teams'):'LCS 2026 · GRID'
   if(!practice)document.querySelector('.status').classList.add('real')
   document.querySelector('#steps').insertAdjacentHTML('afterend',button('target-1','Scouting','brief'))
   document.querySelector('.foot span:last-child').textContent=practice?'Offline practice':'Offline rehearsal · Private hackathon use'
@@ -1741,7 +2193,51 @@ function prioritize(s,m){
  }).sort((a,b)=>b.priority-a.priority)
  return {...m,ranked}
 }
+// Predictions stay separate from advice. Coaching rules use only information
+// already available at this turn and never a team name, map color or outcome.
+function coachingBoard(s,m){
+ const a=m.action
+ if(!a||(a.team===1&&s.rivalStyle!=='pressure'))return m
+ const line=timeline(s).filter(x=>x.kind==='pick')
+ const filled=[0,1].map(t=>plays.map((_,i)=>line.some(x=>x.team===t&&hasJob(x.name,i))))
+ const ban=a.kind==='ban'
+ const ranked=m.ranked.map(c=>{
+   const f=c.focus,role=roles[c.r],options=m.both[f][c.r].open
+   const thin=options.includes(c.name)&&c.usable.includes(c.r)&&options.length<=3
+   const terms=[]
+   const push=(value,reason)=>terms.push({value,reason})
+   if(thin)push(.12/options.length,(ban?'Cut ':'Secure ')+role+' · '+options.length+' known left')
+   if(ban){
+     if(c.row.early)push(.08*c.row.early/(c.row.count+2),'Deny opener · '+c.row.early+' early picks')
+     if(c.self)push(-.10*c.self,'Also costs a shared pick')
+   }else{
+     const needs=plays.filter((_,i)=>!filled[f][i]&&hasJob(c.name,i))
+     if(needs.length)push(.045*needs.length,'Adds '+needs.map(x=>x.goal.toLowerCase()).join(' + '))
+     if(!filled[f][2]&&filled[1-f][0]&&hasJob(c.name,2))push(.08,'Peel against their engage')
+     if(c.self)push(.075*c.self,'Both teams play this pick')
+     const link=c.synergy[0]
+     if(link?.n>=2)push(.05*link.n/(link.n+4),'With '+link.champ+' · '+link.n+' sample games')
+   }
+   const tactic=terms.reduce((v,t)=>v+t.value,0)
+   const reason=terms.sort((x,y)=>y.value-x.value)[0]?.reason
+   return {...c,terms,reason,tactic,priority:(c.priority??c.value)+tactic}
+ }).sort((x,y)=>y.priority-x.priority)
+ return {...m,ranked}
+}
+function compositionRead(s,t,g){
+ const picks=timeline(s).filter(x=>x.team===t&&x.kind==='pick').map(x=>x.name)
+ const jobs=plays.map(({goal},i)=>({goal,names:picks.filter(n=>hasJob(n,i))}))
+ const threshold=g.samples[t]>=15?2:1
+ const familiar=picks.filter(n=>(g.stats.get(n)?.[t].count||0)>=threshold)
+ const pairs=[]
+ for(const [i,x] of picks.entries())for(const y of picks.slice(i+1)){
+   const n=g.allies.get(x+'|'+y)?.n||0
+   if(n>=2)pairs.push({x,y,n})
+ }
+ return {picks,jobs,covered:jobs.filter(x=>x.names.length).length,familiar,threshold,pairs}
+}
 function checkCoaching(s){
+ if(s.rivalStyle!==undefined&&!['read','pressure'].includes(s.rivalStyle))throw Error('Invalid opponent scenario')
  const c=s.coach
  if(c===undefined)return
  const short=(x,n)=>typeof x==='string'&&x.length<=n
@@ -2024,7 +2520,7 @@ function explainRank(c,s,m,h,snap,names){
  const teamUse=action(d?.own[a.team])
  const nextSide=names[1-a.team]
  const laneLeft=m.both[c.focus][c.r].open.length
- const mark=c.priority!==undefined&&s.coach?.trust[c.name]===1
+ const mark=a.team===0&&!ban&&c.priority!==undefined&&s.coach?.trust[c.name]===1
  const need=c.fits?plays[s.coach.goal].goal.toLowerCase():''
  const edges=(es,note)=>pickWords(asCount(es),'pairing')+' '+note
  const sheet=[]
@@ -2064,6 +2560,9 @@ function explainRank(c,s,m,h,snap,names){
    group('AfterBan','After these bans',sum(54,55),signal(54,55)+' links',signal(54,55)+' links to these bans')
    group('AfterPick','After these picks',sum(56,57),signal(56,57)+' links',signal(56,57)+' links to these picks')
  }
+ if(c.profile!==undefined)term('worlds','Worlds profile',c.profile,c.profileWhy,c.profileWhy)
+ if(c.urgency!==undefined)term('urgency','Risk of waiting',c.urgency,c.why,c.why)
+ if(c.terms)term('tactic','Tactical fit',c.tactic,c.terms.map(x=>x.reason+' ('+(x.value*100).toFixed(1)+')').join(' · ')||'Neutral',c.reason||'Neutral')
  term('goal','Team plan',c.fits?jobBonus:0,need?'Adds '+need:'No bonus',need?'Fills the '+need+' gap':'No plan bonus')
  term('trust','Staff preference',mark?trustBonus:0,mark?'Trusted':'No bonus','On your trusted list')
  term('phase','This phase',v(2),action(d?.phase[a.phase]),action(d?.phase[a.phase])+' in this phase')
@@ -2210,6 +2709,23 @@ function projectTurn(s,choice,readModel,planned=()=>null,initial){
  const next=turn(branch)
  return {choice,replies,next,missing,branch}
 }
+// Stress-test the short list against two alternative lines. Only the
+// opposing seat is simulated, so this never recursively ranks our own turn.
+function anticipate(s,m,readOpponent){
+ const a=m.action
+ if(!a||a.team!==0||m.ranked.length<2||turn(s,s.moves.length+1)?.team!==1)return m
+ const lines=m.ranked.slice(0,2).map(c=>projectTurn(s,c.name,readOpponent))
+ const ranked=m.ranked.map((c,i)=>{
+   const pass=lines[i===0?1:0]
+   const lost=pass.replies.find(x=>x.name===c.name)
+   // A rival banning our intended ban is a saving, not a denial.
+   const contested=lost&&(a.kind==='ban'?lost.kind==='pick':pass.next?.kind==='pick'&&!pass.missing)
+   const urgency=contested ? .065:0
+   const why=urgency?'If '+pass.choice+' first, they '+lost.kind+' '+c.name:'No extra priority'
+   return {...c,urgency,why,priority:priorityOf(c)+urgency}
+ }).sort((x,y)=>y.priority-x.priority)
+ return {...m,ranked,lines}
+}
 function shortlistDecision(c,s,m,h,snap,names){
  const position=m.ranked.findIndex(x=>x.name===c.name)
  const rival=position===0?m.ranked[1]:m.ranked[0]
@@ -2228,6 +2744,20 @@ function shortlistDecision(c,s,m,h,snap,names){
  else if(equal)line='Same score as '+peer.name
  else if(!edge||edge.delta<.05)line=position===0?'Combined edge · '+pickWords(c.row.count,'team pick'):loss?'Trails on '+loss.label:'No clear edge'
  else line=edge.line
+ if(c.tactic>0&&c.reason&&!c.fits){
+   const shared=m.ranked.slice(0,position).some(x=>x.reason===c.reason)
+   if(!shared)line=c.reason
+   else{
+     const link=c.synergy[0]
+     const alt=c.terms.find(t=>t.value>0&&t.reason!==c.reason&&t.reason!==rival?.terms?.[1]?.reason)
+     if(alt)line=alt.reason
+     else if(link?.n>=2)line='With '+link.champ+' · '+link.n+' sample games'
+     else if(c.row.count)line=role+' · '+c.row.count+'/'+c.row.n+' when open'
+   }
+ }
+ if(c.fits)line=impact.line
+ if(c.profile>0&&!c.fits&&!(c.tactic>0&&c.reason))line=c.profileWhy
+ if(c.urgency)line=c.why
  return {position,card,peer,diff,impact,gap,role,close,equal,line}
 }
 
@@ -2238,7 +2768,7 @@ const decision=(s,c,m)=>shortlistDecision(c,s,m,phaseHistory,weightsNow,teams)
 const rankLabel=(d,i)=>d.equal?'Even':d.close?'Close':i?d.role:'First call'
 function rankButton(s,c,m,i){
  const d=decision(s,c,m)
- const text=rankLabel(d,i)
+ const text=!referenceMode&&m.action.team===1&&!i&&!d.equal&&!d.close?(s.rivalStyle==='pressure'?'Threat':'Likely'):rankLabel(d,i)
  const width=Math.abs(d.gap)<.05?'≈ level':pointText(d.gap)+' pts'
  const hint=i?width:d.role
  const line=d.line
@@ -2249,12 +2779,14 @@ function rankButton(s,c,m,i){
  'candidate '+(c.name===selected?'selected':''),'aria-pressed="'+(c.name===selected)+'" aria-keyshortcuts="'+(i+1)+'" title="'+safe(details)+'"')
 }
 function rankCaption(m){
- return '<div class="rankfoot"><span>'+(practice?'Practice':'GRID')+' · '+(m.learned?(m.phasePolicy?'Phase AI':'Reference'):'History')+' · '+m.ranked.length+' fits</span><span>1–5 select　 W compare</span></div>'
+ return '<div class="rankfoot"><span>'+(worldsMode?'Finals':practice?'Practice':'GRID')+' · '+(m.learned?(m.phasePolicy?'Phase AI':'Reference'):'History')+' · '+(m.lines?'2 lines tested':m.ranked.length+' fits')+'</span><span>1–5 select　 W compare</span></div>'
 }
 const previews=new WeakMap()
 function counterLine(s,m,n){
  if(!previews.has(m))previews.set(m,new Map())
  const byName=previews.get(m)
+ const preview=preferredLane===null&&m.lines?.find(x=>x.choice===n)
+ if(preview)return preview
  if(!byName.has(n))byName.set(n,projectTurn(s,n,currentModel,activeBan,queuedMove(s,m,n)))
  return byName.get(n)
 }
@@ -2262,7 +2794,13 @@ function passWarning(s,m,c,peer){
  if(!peer)return ''
  const line=counterLine(s,m,peer.name)
  const taken=line.replies.find(x=>x.name===c.name)
- if(!taken)return ''
+ if(!taken){
+   if(!referenceMode&&m.action.team===0&&line.replies.length&&!line.missing){
+     const reply=line.replies.map(x=>x.kind+' '+x.name).join(' → ')
+     return '<small class="ifpass">If '+safe(peer.name)+' first → they '+safe(reply)+'</small>'
+   }
+   return ''
+ }
  return '<small class="threat">If '+safe(peer.name)+' first · '+safe(teams[taken.team])+' '+taken.kind+'s '+safe(c.name)+' in this line</small>'
 }
 function measure(c,m){
@@ -2270,7 +2808,8 @@ function measure(c,m){
  const d=decision(s,it,m),pinned=activeBan(s,m)===c.name
  const tag=pinned?'Coach plan':d.position<0?'Manual':('Rank '+(d.position+1)+' / '+m.ranked.length)
  const why=d.position<0?(s.coach?.trust[c.name]===-1&&a.team===0&&a.kind==='pick'?'Excluded by coach':!it.usable.length?'Outside normal roles':'Too little history'):d.peer?'Compare with '+d.peer.name:'View evidence'
- const tagLine=tag+' · '+a.kind
+ const opposing=a.team===1&&!referenceMode
+ const tagLine=(opposing?'Rival · ':'')+tag+' · '+a.kind
  const lead=d.position<0?why:(preferredLane!==null&&a.kind==='pick'&&preferredLane!==c.r?'Flex to '+roles[preferredLane]+' · keep '+roles[c.r]+' open':d.impact.line)
  const caveat=d.position<0?d.impact.line:d.impact.risk
  const next=afterLock(s,c,m)
@@ -2281,7 +2820,7 @@ function measure(c,m){
  const assignedText=pinnedLane?' · '+roles[preferredLane]:''
  return '<div class="focushero '+a.kind+'">'+pic(c.name,true)+'<div class="eyebrow">'+safe(tagLine)+'</div><h3>'+safe(c.name)+'</h3><div class="line">'+displayRoles+'</div></div>'+
  '<div class="lockcost"><b>'+safe(lead)+'</b>'+(caveat?'<small>'+safe(caveat)+'</small>':'')+passWarning(s,m,c,d.peer)+'</div>'+
- button('commit','Confirm '+a.kind+assignedText+'　↵','primary wide',showPast?'disabled':'')+
+ button('commit',(opposing?'Record rival ':'Confirm ')+a.kind+assignedText+'　↵','primary wide',showPast?'disabled':'')+
  button('reason',(d.position<0?'Review evidence':safe(why))+'　↗','wide comparelink','aria-keyshortcuts="W"')+next+trustButtons(c.name)
 }
 function pathPreview(s,m,c,passed,label){
@@ -2509,7 +3048,7 @@ async function playCall(name,kind){
    chime(fxContext,kind,master,start)
  }catch{}
  const voice=chosenVoice()
- if(voiceMode!=='both'||!voice)return
+ if(listening?.continuous||voiceMode!=='both'||!voice)return
  if(voice.bank){
    if(!fxContext||!master)return
    try{
@@ -2532,6 +3071,20 @@ function afterLock(s,c,m){
  if(!m.action||s.moves.length>=19)return ''
  const next=queuedMove(s,m,c.name),actor=turn(next),best=currentModel(next).ranked.slice(0,2)
  if(!best.length)return ''
+ if(m.action.team===1&&!referenceMode){
+   let branch=next,answers=best,following=actor
+   const path=[]
+   while(following?.team===1&&answers.length){
+     path.push(following.kind+' '+answers[0].name)
+     branch=add(branch,answers[0].name)
+     following=turn(branch)
+     answers=following?currentModel(branch).ranked.slice(0,2):[]
+   }
+   if(!following)return '<div class="forecast"><small>Projected finish · they '+safe(path.join(' → '))+'</small></div>'
+   if(!answers.length)return '<div class="forecast"><small>No observed continuation · choose manually</small></div>'
+   const cue=path.length?'If they also '+safe(path.join(' → ')):'After '+safe(c.name)
+   return '<div class="forecast"><small>'+cue+' · <b>your '+following.kind+'</b></small><div class="watch">'+answers.map(x=>pic(x.name)+' '+safe(x.name)).join(' ')+'</div></div>'
+ }
  const heading=(actor.team===m.action.team?'Next for ':'Watch ')+safe(teams[actor.team])+' · '+actor.kind
  return '<div class="forecast"><small>'+heading+' after '+safe(c.name)+'</small><div class="watch">'+best.map(x=>pic(x.name)+' '+safe(x.name)).join(' ')+'</div></div>'
 }
@@ -2632,7 +3185,7 @@ function tickPace(){
  if(document.hidden||showPast||document.body.classList.contains('navopen')||document.querySelector('dialog').open||$('tools').open){pauseClock();updateTime();return}
  updateTime()
  const s=plans[focus]
- if(!running()||!canDrive(model.action,pace)||elapsed()<durationAt(s.moves.length,pace,paceData))return
+ if(worldsMode||!running()||!canDrive(model.action,pace)||elapsed()<durationAt(s.moves.length,pace,paceData))return
  const best=model.ranked[0]
  const name=activeBan(s,model)||best?.name
  if(!name){pauseClock();updateTime();return}
@@ -2657,23 +3210,23 @@ function paceDialog(){
  const fixed=sections.map((name,i)=>'<label>'+name+'<input aria-label="'+name+' seconds" id="sec'+i+'" min="3" max="120" type="number" value="'+pace.seconds[i]+'"></label>').join('')
  const make=(id,label,opts,chosen)=>'<label>'+label+'<select id="'+id+'">'+opts.map(([k,v])=>'<option value="'+k+'" '+(k===chosen?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'
  const rhythm=make('typeclock','Pace',[['fixed','Fixed per phase'],...(!practice?[['observed','GRID · median per turn']]:[])],pace.mode)
- const ai=make('drive','Who plays?', [['manual','Coach both teams'],['rival','AI plays the opponent'],['both','Watch both teams']],pace.drive)
+ const ai=worldsMode?'<label>Opponent<span>T1 · see Settings</span></label>':make('drive','Who plays?', [['manual','Coach both teams'],['rival','AI plays the opponent'],['both','Watch both teams']],pace.drive)
  const speed=make('tempo','Speed',[[1,'1×'],[2,'2×'],[5,'5×']],pace.speed)
  const hint=i===20?'Draft complete. Review the times below.':d.n>=5?'Turn '+(i+1)+' · '+sequence[i-1].kind+' → '+sequence[i].kind+' · '+d.median+'s median over '+d.n+' drafts.':'Turn '+(i+1)+' uses the phase setting. '+(!i?'No previous lock to measure.':practice?'':'Fewer than five usable gaps.')
  dialog('Rehearsal pace','<div class="pacepanel"><p>'+hint+'</p><div class="paced">'+rhythm+ai+speed+'</div><h4>Phase seconds'+(practice?'':' · also used for missing intervals')+'</h4><div class="paced fixed">'+fixed+'</div>'+
  '<p>'+(practice?'Practice uses your timings. ': 'GRID gaps measure elapsed time between consecutive draft events in the selected sample, including transitions. Gaps outside (0, 90] seconds are excluded. ')+
- 'These are rehearsal targets. The coach can go over time. Automatic moves use the top eligible option and pause if none is available.</p>'+
+ (worldsMode?'Adjust T1’s response time in Settings. Your clock never locks a move.</p>':'These are rehearsal targets. The coach can go over time. Automatic moves use the top eligible option and pause if none is available.</p>')+
  timeReport(s)+'<div class="row"><span id="paceerror" role="alert"></span><span class="fill"></span>'+button('savepace','Apply & reset turn','outline')+(i<20?button('startpace','Start rehearsal','primary'):'')+'</div></div>')
 }
 function applyPace(start){
  const seconds=sections.map((_,i)=>Number($('sec'+i).value))
  if(seconds.some(x=>!Number.isInteger(x)||x<3||x>120)){$('paceerror').textContent='Use whole seconds from 3 to 120.';return}
- Object.assign(pace,{seconds,mode:$('typeclock').value,speed:Number($('tempo').value),drive:$('drive').value})
+ Object.assign(pace,{seconds,mode:$('typeclock').value,speed:Number($('tempo').value),drive:worldsMode?'manual':$('drive').value})
  document.querySelector('dialog').close()
  resetTime(start);updateTime()
 }
 
-let view=location.hash==='#draft'||(practice&&location.hash==='#finish')?'draft':'prepare',quiet=practice&&location.hash==='#finish',pending=null,skipReview=false
+let view=worldsMode||location.hash==='#draft'||(practice&&location.hash==='#finish')?'draft':'prepare',quiet=practice&&location.hash==='#finish',pending=null,skipReview=false
 const scope=()=>JSON.stringify([teams,dataOptions.patch,dataOptions.round,blind?.day])
 function staff(s){
  return s.coach??={scope:scope(),goal:1,approved:false,cue:plays[1].cue,owner:'Shotcaller',log:[],trust:{}}
@@ -2703,7 +3256,7 @@ function inspectPattern(i){
  const {top,n}=insights()
  const [name,rows]=top[i]
  dialog(safe(name)+' · '+rows.length+' of '+n+ ' drafts',
- windowsHTML(name)+'<p>'+safe(teams[1])+' picked this champion in their first three selections. The denominator includes all matching team drafts. '+(practice?'Generated examples.':'Times are from matching GRID draft packets, in UTC. # is the draft turn.')+'</p><div class="ledger">'+
+ windowsHTML(name)+'<p>'+safe(teams[1])+' picked this champion in their first three selections. The denominator includes all matching team drafts. '+(worldsMode?'Worlds 2025 final.':practice?'Generated examples.':'Times are from matching GRID draft packets, in UTC. # is the draft turn.')+'</p><div class="ledger">'+
  rows.slice().reverse().map(({g,t})=>'<div><b>'+stamp(g,name)+'</b><span>'+safe(g.patch)+'　·　'+safe(t.side)+'</span></div>').join('')+'</div>')
 }
 function goalOptions(id){
@@ -2737,7 +3290,7 @@ function prepareRoom(s){
  '<div><div class="eyeline">02　/　Draft priority</div><select aria-label="Team priority" id="goal">'+goalOptions(c.goal)+'</select><p>'+plays[c.goal].line+'</p></div>'+
  '<div><div class="eyeline">03　/　Team call</div><textarea aria-label="Instruction for the players" id="cue" maxlength="200">'+safe(c.cue)+'</textarea>'+
  button('approve',c.approved?'Return to draft　→':'Approve & draft　→','primary wide')+'</div></div>'+
- '<div class="labline">'+(blind?'<b>Historical cutoff · Before '+safe(blind.day)+'</b>':button('blind',practice?'Try a sample Game 4　→':'Rehearse a real Game 4　→','textlink'))+'<span>30 champions out. Make the call before the reveal.</span></div>'
+ (worldsMode?'<div class="labline">'+button('duelsetup','Practice vs T1 →','textlink')+'</div>':'<div class="labline">'+(!referenceMode?'<a class="vslink" href="#t1" target="_blank" rel="noopener">Practice vs T1 ↗</a>':'')+(blind?'<b>Historical cutoff · Before '+safe(blind.day)+'</b>':button('blind',practice?'Try a sample Game 4　→':'Rehearse a real Game 4　→','textlink'))+(!referenceMode?button('openings',practice?'Opening lab · practice ↗':'Opening lab · GRID ↗','textlink'):'')+'<span>30 champions out. Make the call before the reveal.</span></div>')
 }
 function trustButtons(name){
  const s=plans[focus]
@@ -3034,14 +3587,41 @@ function marginText(v){
  const p=Math.abs(v*100)
  return p<.05?'0.0 pp':(v>0?'+':'−')+p.toFixed(1)+' pp'
 }
+function compositionDialog(s){
+ const intro=worldsMode?'Practice on the Worlds 2025 finals sample. No victory estimate is calculated.':practice?'Practice results are generated independently of champion choices. Showing a win percentage would mostly reflect arbitrary team history.':'Coverage describes the ten locked picks. It is independent of the experimental estimate.'
+ const teamsheet=teams.map((team,i)=>{
+   const x=compositionRead(s,i,graph)
+   return '<div class="repcount"><h4>'+safe(team)+'</h4>'+x.jobs.map(j=>'<p><strong>'+j.goal+'</strong> · '+(j.names.map(safe).join(', ')||'Check with coach')+'</p>').join('')+
+    '<h4>Familiar picks · '+x.threshold+'+ team games</h4><p>'+(x.familiar.map(safe).join(', ')||'None in sample')+'</p>'+
+    '<h4>Repeated pairs · all teams</h4>'+(x.pairs.map(({x,y,n})=>'<p>'+safe(x)+' + '+safe(y)+' · '+n+'</p>').join('')||'None in sample')+'</div>'
+ }).join('')
+ dialog('Read the draft','<p>'+intro+'</p><div class="readpools">'+teamsheet+'</div><p>Jobs are conservative staff tags. A missing tag is a question to check, not proof of a weakness. Familiar means at least two appearances, or one for teams with fewer than 15 games. Repeated pairs played together at least twice across all teams in the current sample. Bans affect availability only. No count decides a winner.</p>')
+}
+function practiceBreakdown(s,pair){
+ const lines=[0,1].map(t=>compositionRead(s,t,graph))
+ const stat=(n,label)=>'<span><b>'+n+'</b>'+label+'</span>'
+ const sides=lines.map((x,i)=>'<section><strong>'+safe(teams[i])+' <small>· '+(i?'Rival':'You')+'</small></strong><div class="compstats">'+stat(x.covered+'/4','Jobs')+stat(x.familiar.length+'/5','Familiar')+stat(x.pairs.length+'/10','Pairs')+'</div><div class="jobstrip">'+x.jobs.map(j=>'<span class="'+(j.names.length?'hit':'gap')+'">'+(j.names.length?'✓ ':'? ')+j.goal+'</span>').join('')+'</div></section>').join('')
+ const goal=s.coach?.approved?lines[0].jobs[s.coach.goal]:null
+ const missing=lines[0].jobs.filter(j=>!j.names.length)
+ const threat=lines[1].jobs[0].names[0]
+ const cue=goal?goal.goal+' plan · '+(goal.names.join(' / ')||'check coverage'):threat&&!lines[0].jobs[2].names.length?'Plan an exit against '+threat+' · check peel':missing.length?'Check '+missing.map(j=>j.goal.toLowerCase()).join(' and ')+' with the team':'All four jobs covered · check execution'
+ let note=''
+ if(pair){
+   const alt=compositionRead(pair,0,graph),now=lines[0]
+   const change=(a,b)=>a===b?'=':a>b?'+'+(a-b):'−'+(b-a)
+   note=button('tab-'+(1-focus),'vs '+(focus?'A':'B')+' · jobs '+change(now.covered,alt.covered)+' · familiar '+change(now.familiar.length,alt.familiar.length)+' · pairs '+change(now.pairs.length,alt.pairs.length),'twinread textlink')
+ }else if(!plans[1-focus]&&ending[focus]===null&&!blind)note=button('testown','Retry your last pick ↗','twinread textlink')
+ return '<div class="readout" data-result="practice"><div class="row"><strong>Draft review</strong><span class="fill"></span><small>Practice · no win prediction</small></div><div class="compcards">'+sides+'</div><b class="teamcue">'+safe(cue)+'</b><div class="basisnote">'+button('composition','See the evidence ↗','textlink')+note+'</div></div>'
+}
 function gameEstimate(s,result){
+ const pair=plans[1-focus]
+ const same=pair&&pair.moves.length===20&&s.bestOf===pair.bestOf&&s.first===pair.first&&s.blue===pair.blue&&JSON.stringify(s.past)===JSON.stringify(pair.past)
+ if(practice&&!referenceMode)return practiceBreakdown(s,same?pair:null)
  const {p,base,ok,n}=result
  const left=(Math.round(p*1000)/10).toFixed(1),right=((1000-Math.round(p*1000))/10).toFixed(1)
  const title=ok?(p>=.55||p<=.45?'Lean · '+safe(teams[p>.5?0:1]):'Close game'):'No estimate'
  const metric=practice?'Practice · fictional results':'GRID · '+n+' prior games'
- const pair=plans[1-focus]
- const twin=pair&&pair.moves.length===20&&s.bestOf===pair.bestOf&&s.first===pair.first&&s.blue===pair.blue&&
-   JSON.stringify(s.past)===JSON.stringify(pair.past)?forecastFor(pair):null
+ const twin=same?forecastFor(pair):null
  const note=twin?.ok?button('tab-'+(1-focus),'vs plan '+(focus?'A':'B')+' <b>'+marginText(p-twin.p)+'</b>','twinread textlink'):!pair&&ending[focus]===null?button('testfinish','Try another last pick ↗','twinread textlink','title="Keep this draft and try a different last pick in Plan B"'):''
  const move=p-base
  return '<div class="readout" data-result="'+(ok?'estimate':'short')+'">'+
@@ -3052,10 +3632,10 @@ function gameEstimate(s,result){
      '<div class="readmove"><span>'+safe(teams[0])+' before draft <b>'+(base*100).toFixed(1)+'%</b></span><span>Draft shift <b class="'+(Math.abs(move)<.0005?'':move>0?'positive':'negative')+'">'+marginText(move)+'</b></span>'+note+'</div>':
      '<p>At least five prior games per team are required. Play the composition below.</p>')+
    '<div class="basisnote"><span>'+(ok?practice?'Illustrative only. Practice outcomes are generated.':'Experimental · team history carries most of the signal.':'Limited team history')+'</span>'+
-    button('probability','How it works ↗','textlink')+'</div></div>'
+    (!practice?button('composition','Team jobs ↗','textlink'):'')+button('probability','How it works ↗','textlink')+'</div></div>'
 }
 function matchCall(s,result){
- const brief=playBrief(s,result.p)
+ const brief=playBrief(s,practice&&!referenceMode ? .5:result.p)
  const denied=timeline(s).filter(m=>m.team===0&&m.kind==='ban')
   .map(m=>({name:m.name,row:graph.stats.get(m.name)?.[1]}))
   .filter(x=>x.row&&x.row.early>0)
@@ -3480,6 +4060,13 @@ const draftVoice = (() => {
       const tracks = stream.getAudioTracks()
       if (!tracks.length || tracks.every(t=>t.readyState==='ended')) throw Error('No active audio input.')
       tracks.forEach(t => t.addEventListener('ended', end))
+      const fail = () => stopSession(session, Error('Audio input was interrupted. Restart voice.'))
+      const tap = session.tap = new AudioWorkletNode(ctx,'fifth-voice',{channelCount:1,channelCountMode:'explicit'})
+      tap.onprocessorerror = fail
+      const input = session.input = ctx.createMediaStreamSource(stream)
+      // Keep the stream but discard late decoder results from the prior turn.
+      session.reset = () => {
+      session.rec?.remove()
       const rec = session.rec = new model.KaldiRecognizer(ctx.sampleRate, grammar())
       rec.setWords(true)
       let partial = '', queued = 0, tail = 0, before
@@ -3489,24 +4076,20 @@ const draftVoice = (() => {
         opts.onPartial?.(s)
       }
       rec.on('partialresult', msg => {
-        if (!active()) return
+        if (!active() || session.rec !== rec) return
         queued--
         const raw = msg.result?.partial || ''
         preview(canonical(raw) || raw.match(/^(pick|ban)\b/)?.[0] || '')
       })
       rec.on('result', msg => {
-        if (!active()) return
+        if (!active() || session.rec !== rec) return
         queued--
         preview('')
         if (!msg.result?.text || !active()) return
         const {text, meta} = interpret(msg.result)
         opts.onResult?.(text, meta)
       })
-      const fail = () => stopSession(session, Error('Audio input was interrupted. Restart voice.'))
-      rec.on('error',fail)
-      const input = session.input = ctx.createMediaStreamSource(stream)
-      const tap = session.tap = new AudioWorkletNode(ctx,'fifth-voice',{channelCount:1,channelCountMode:'explicit'})
-      tap.onprocessorerror = fail
+      rec.on('error',()=>{if(session.rec===rec)fail()})
       const send = data => {
         // Fail closed when the device cannot decode in real time. Never let a
         // queued instruction apply to a later turn after the coach moved on.
@@ -3528,6 +4111,8 @@ const draftVoice = (() => {
           tail--
         } else before = data
       }
+      }
+      session.reset()
       input.connect(tap).connect(ctx.destination)
     } catch(e) {
       if (!active()) return
@@ -3535,7 +4120,10 @@ const draftVoice = (() => {
       throw e
     }
   }
-  return {available, warmup, start, stop, dispose}
+  function resetTurn(){
+    try{current?.reset?.()}catch(error){stopSession(current,error)}
+  }
+  return {available, warmup, start, stop, dispose, resetTurn}
 })()
 
 
@@ -3559,24 +4147,33 @@ function offerMic(){
  if(view!=='draft'||showPast||!model.action)return
  const kind=model.action.kind, ready=draftVoice.available()
  const example=kind+' '+(model.ranked[0]?.name||'number one')
- dialog('Voice input','<div class="radiointro"><small>ENGLISH　 /　 ONE TURN</small><h3>“'+safe(example)+'”</h3><p>Say a champion or “'+kind+' number two”. For a pick you can add a lane, like “pick Yone mid”.</p><p>Check the name, pause, then say <b>“confirm”</b> or <b>“cancel”</b>. Escape stops listening.</p><p>English recognition runs on this device. Audio stays in memory. No recording is saved or sent. The mic stops after one move, 30 seconds of listening, or leaving this tab.</p>'+
+ dialog('Voice input','<div class="radiointro"><small>ENGLISH　 /　 HANDS-FREE DRAFT</small><h3>“'+safe(example)+'”</h3><p>Say a champion or “'+kind+' number two”. For a pick you can add a lane, like “pick Yone mid”.</p><p>Check the name, pause, then say <b>“confirm”</b> or <b>“cancel”</b>. Escape stops listening.</p><p>English recognition runs on this device. Audio stays in memory. No recording is saved or sent. Draft mode stays on across turns. “Cancel” clears a move. Say “stop listening” or press Esc to end. It stops at draft end, after two idle minutes, or if you leave this tab. Tones replace spoken announcements while listening.</p>'+
  (privateDB.webAssets?'<p>The first start downloads a 46 MB language pack from this site before requesting microphone access.</p>':'')+
- (ready?button('micstart',micIcon+' Start microphone','primary wide'):'<p>Use the full voice edition in Chrome on this device or HTTPS. This browser or build does not support local speech.</p>')+'</div>')
+ (ready?button('micdraft',micIcon+' Start continuous voice','primary wide')+button('micstart','One turn only · 30 seconds','outline wide'):'<p>Use the full voice edition in Chrome on this device or HTTPS. This browser or build does not support local speech.</p>')+'</div>')
 }
-async function openLine(){
+async function openLine(continuous=false){
  if(!turn(plans[focus])||!draftVoice.available()||view!=='draft'||showPast||listening)return
  document.querySelector('dialog').close()
  stopCall()
- const state=listening={plan:plans[focus],at:plans[focus].moves.length,buffer:null}
+ const state=listening={continuous,plan:plans[focus],at:plans[focus].moves.length,buffer:null}
  const active=()=>listening===state&&plans[focus]===state.plan&&plans[focus].moves.length===state.at&&!document.hidden&&!document.querySelector('dialog').open
  const line=$('linein')
  document.body.classList.add('onair')
  line.hidden=false
- line.innerHTML='<div class="levels">'+micIcon+'<i></i></div><strong id="heard">Starting offline voice…</strong><span id="vohint"></span>'+button('micconfirm','Confirm','primary','hidden')+button('micstop','Cancel','mini')
- const instruction='Say “'+model.action.kind+' '+(model.ranked[0]?.name||'number one')+'”'
+ line.innerHTML='<div class="levels">'+micIcon+'<i></i></div><strong id="heard">Starting offline voice…</strong><span id="vohint"></span>'+button('micconfirm','Confirm','primary','hidden')+button('micstop',continuous?'Stop mic · Esc':'Cancel','mini')
+ function refreshIdle(){
+   clearTimeout(state.idle)
+   state.idle=setTimeout(()=>{if(listening===state)closeLine()},continuous?120000:30000)
+ }
+ state.follow=()=>{
+   if(!continuous||view!=='draft'||!model.action||showPast||document.hidden||document.querySelector('dialog').open)return closeLine()
+   state.plan=plans[focus];state.at=state.plan.moves.length
+   draftVoice.resetTurn()
+   if(listening===state){reset();refreshIdle()}
+ }
  function reset(message){
    clearTimeout(state.timer);state.buffer=null
-   $('heard').textContent=message||'Listening';$('vohint').textContent=instruction
+   $('heard').textContent=message||'Listening';$('vohint').textContent=t1Active()?'Waiting for T1 · mic stays on':(continuous?teams[model.action.team]+' · '+(state.at+1)+'/20 · ':'')+'Say “'+model.action.kind+' '+(model.ranked[0]?.name||'number one')+'”'
    line.querySelector('.primary').hidden=true
  }
  state.commit=()=>{
@@ -3584,7 +4181,7 @@ async function openLine(){
    const {name,lane,kind,team}=state.buffer
    const check=parseCall(kind+' '+name+(lane===null?'':' '+roles[lane]),state.plan,model)
    if(check.name!==name||check.team!==team||showPast||view!=='draft')return closeLine()
-   closeLine()
+   if(!continuous)closeLine()
    selected=name;preferredLane=lane;laneOwner=name
    change('commit')
  }
@@ -3596,9 +4193,15 @@ async function openLine(){
     onEnd:()=>setTimeout(()=>{if(listening===state)closeLine()},0),
     onResult:(t,meta)=>{
      if(!active())return
+     if(t1Active()){
+       if(t==='stop listening')closeLine()
+       return
+     }
      if(!t||meta?.uncertain)return reset('Unclear · try again')
      const result=parseCall(t,state.plan,model)
      if(result.error)return reset(result.error)
+     if(continuous)refreshIdle()
+     if(result.control==='cancel'&&continuous)return reset('Cleared · listening')
      if(result.control==='confirm'){
        if(!state.buffer)return reset('Say a move first')
        if(performance.now()<state.until-7550)return reset('Pause before confirming')
@@ -3613,19 +4216,22 @@ async function openLine(){
      state.timer=setTimeout(()=>{if(active())reset('Expired · repeat the move')},8000)
     }
    })
-   if(active()){reset();state.idle=setTimeout(()=>{if(listening===state)closeLine()},30000)}
+   if(active()){reset();refreshIdle()}
  }catch(e){
    if(listening===state)closeLine(e.name==='NotAllowedError'?'Microphone access was declined.':'Offline voice could not start. Check the audio input and browser permissions.')
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&listening)closeLine()})
 document.addEventListener('change',()=>{if(listening)closeLine()},true)
-document.addEventListener('click',e=>{if(listening&&!e.target.closest('#linein,#voicekey'))closeLine()},true)
+document.addEventListener('click',e=>{
+ if(!listening||e.target.closest('#linein,#voicekey'))return
+ if(!listening.continuous||e.target.closest('input,textarea,select'))closeLine()
+},true)
 document.addEventListener('keydown',e=>{
  if(!listening)return
  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeLine()}
  else if(e.key==='Enter'&&!e.target.closest('#linein')){e.preventDefault();e.stopImmediatePropagation()}
- else if(!e.target.closest('#linein')&&e.key!=='Tab')closeLine()
+ else if(!e.target.closest('#linein')&&e.key!=='Tab'&&!(listening.continuous&&/^[1-5]$/.test(e.key)))closeLine()
 },true)
 globalThis.addEventListener('pagehide',()=>draftVoice.dispose())
 
@@ -3663,6 +4269,10 @@ const title=(a)=>nameOf(a.team)+' to '+a.kind
 const countNames=a=>a.map(x=>x.name).join(' · ')
 function content(id,value){$(id).innerHTML=value}
 function dialog(title,html){
+ const close=document.querySelector('dialog > [data-act=close]')
+ close.setAttribute('aria-label','Close')
+ document.querySelector('dialog').setAttribute('aria-label',title.replace(/<[^>]+>/g,''))
+ if(listening)closeLine()
  pauseClock();updateTime()
  content('detail','<h2>'+title+'</h2>'+html)
  document.querySelector('dialog').showModal()
@@ -3672,7 +4282,7 @@ function scoreboard(s,a){
  const game=s.past.length+1
  const scoreline=[0,1].map(i=>score(s,i)+Number(ending[focus]===i)).join('　–　')
  const side=i=>button('blue','<i class="side c'+Number(s.blue!==i)+'"></i>'+(s.blue===i?'Blue':'Red')+' side','mini')
- const who=i=>'<div class="team '+(i?'reverse':'')+'">'+teamMenu(i)+side(i)+(s.first===i?'<small>First pick</small>':'')+'</div>'
+ const who=i=>'<div class="team '+(i?'reverse':'')+'">'+(privateDB&&!referenceMode?'<span class="seatlabel">'+(i?'Rival':'You')+'</span>':'')+teamMenu(i)+side(i)+(s.first===i?'<small>First pick</small>':'')+'</div>'
  const moves=timeline(s),destinations=roleMap(s)
  content('top','<div class="row ribbon">'+button('format','Fearless　/　Bo'+s.bestOf,'mini')+'<div class="games">'+[1,2,3,4,5].slice(0,s.bestOf).map(i=>'<span class="'+(game===i?'active':game>i?'past':'')+'">G'+i+'</span>').join('')+'</div><div class="fill"></div>'+prep(s)+
   button('first','⇄ Draft order','mini',s.moves.length?'disabled title="Clear the current draft before switching order"':'')+'</div>'+
@@ -3748,7 +4358,9 @@ function show(){
  rehearsalLabel()
  model=currentModel(s)
  const {action:a,ranked,depth,masks}=model
- const read=(!a&&privateDB)?forecastFor(s):null
+ const opposing=!!(privateDB&&!referenceMode&&a?.team===1)
+ document.body.classList.toggle('rivalturn',opposing)
+ const read=(!a&&privateDB)?(practice&&!referenceMode?{}:forecastFor(s)):null
  document.body.classList.toggle('finished',Boolean(read))
  scoreboard(s,a)
  const list=ranked.slice(0,extraChoices?5:3)
@@ -3759,9 +4371,13 @@ function show(){
  const warning=masks.some(m=>!m.length)?'<p class="warn">Check role overlap. This lineup needs an assignment outside the practice pool.</p>':''
  const more=ranked.length>3?button('options',extraChoices?'Top 3 ↑':'+'+Math.min(2,ranked.length-3)+' more','morechoices','aria-expanded="'+extraChoices+'" aria-label="'+(extraChoices?'Show three choices':'Show up to five choices')+'"'):''
  $('analysis').classList.toggle('expanded',extraChoices&&ranked.length>3)
- const top='<div class="row leadrow"><h2>'+(a?(a.kind==='ban'?'Ban priority':'Pick priority'):'Series checkpoint')+'</h2><span class="fill"></span><small>'+(a?'For '+teams[a.team]:'G'+game)+'</small>'+more+'</div>'
+ const mode=s.rivalStyle==='pressure'
+ const modeButton=(key,label,on,tip)=>button(key,label,'scenario'+(on?' on':''),'aria-pressed="'+on+'" title="'+tip+'"')
+ const scenario=opposing?'<div class="rivaltools">'+modeButton('likely','History',!mode,'What would they usually do?')+modeButton('pressure','Best reply',mode,'Stress-test their strongest tactical response')+'<span class="fill"></span>'+(list.length?button('reply','Play #1 →','reply'):'')+'</div>':''
+ const heading=!a?'Series checkpoint':!privateDB||referenceMode?(a.kind==='ban'?'Ban priority':'Pick priority'):opposing?(mode?'Rival counterplay':'Rival forecast'):'Your '+a.kind+' priority'
+ const top='<div class="row leadrow"><h2>'+heading+'</h2><span class="fill"></span><small>'+(a?(opposing?safe(teams[1])+' · '+a.kind:'For '+safe(teams[a.team])):'G'+game)+'</small>'+more+'</div>'+scenario
  content('analysis',top+warning+(read?gameEstimate(s,read):'')+(a?
-   (a.team===1&&list.length?button('reply','Play '+safe(teams[1])+'’s top choice　→','reply'):'')+
+   (!opposing&&a.team===1&&list.length?button('reply','Play '+safe(teams[1])+'’s top choice　→','reply'):'')+
    list.map((c,i)=>rankButton(s,c,model,i)).join('')+
    (list.length?rankCaption(model):'<p class="warn">No observed fit. Widen filters or choose manually.</p>'):
    ending[focus]!==null?'<h3>'+teams[ending[focus]]+' wins the series</h3>'+button('reopen','Change result','outline'):
@@ -3776,7 +4392,14 @@ function show(){
  if(!a&&s.timing?.some(Boolean))$('analysis').insertAdjacentHTML('beforeend',button('pace','Review turn times ↗','textlink'))
  $('notes').oninput=e=>{s.notes=e.target.value}
  renderPool()
+ if(t1Active()){
+   content('analysis','<div class="row"><h2>Rival turn</h2><span class="fill"></span><small>Worlds 2025 · simulation</small></div><div class="duelwait" style="--delay:'+duelSpeed+'ms"><b>T1 TO '+a.kind.toUpperCase()+'</b><i></i>Reading the board…</div>')
+   const x=timeline(s).at(-1)
+   content('evidence','<h4>Last move</h4>'+(x?'<div class="watch">'+pic(x.name)+' '+safe(teams[x.team])+' · '+x.kind+' '+safe(x.name)+'</div>':'<p>Opening turn</p>')+'<p>Pause the opponent to examine alternatives.</p>'+button('duelswitch','Pause AI','outline wide'))
+ }
  drawCoach(s);hydrate();updateTime();phoneControls()
+ if(worldsMode)decideRival()
+ if(listening)listening.follow()
  $('latency').textContent=(performance.now()-start).toFixed(1)+' ms · local analysis + DOM update, before paint'
 }
 const phoneObserve=new IntersectionObserver(([item])=>{
@@ -3789,20 +4412,35 @@ function phoneControls(){
  $('phonebar').hidden=!live 
  if(!live){content('phonebar','');return}
  const role=currentLane(plans[focus],model,selected)
- content('phonebar',button('evidence',(role===undefined?'':icon(role))+'<b>'+safe(selected)+'</b><small>Details ↑</small>','jump-hero')+button('phoneconfirm','Confirm '+act.kind,'primary'))
+ content('phonebar',button('evidence',(role===undefined?'':icon(role))+'<b>'+safe(selected)+'</b><small>Details ↑</small>','jump-hero')+button('phoneconfirm',(act.team===1&&!referenceMode?'Record ':'Confirm ')+act.kind,'primary'))
  phoneObserve.observe(confirm)
 }
 function swap(next,cont=false){
  preferredLane=null;laneOwner='';resetTime(cont);plans[focus]=next;selected='';showPast=false;filter=-1;$('search').value='';ending[focus]=null;show()
 }
 function change(key){
+ if(worldsMode&&duelControl(key,plans[focus]))return
  if(key==='listen'){offerMic();return}
- if(key==='micstart'){openLine();return}
+ if(key==='micdraft'||key==='micstart'){openLine(key==='micdraft');return}
  if(key==='micconfirm'){listening?.commit();return}
  if(key==='micstop'){closeLine();return}
- if(listening)closeLine()
+ if(listening){
+   const keep=listening.continuous&&(['commit','phoneconfirm','reply','undo','redo','likely','pressure','options','nextban','restbans','quiet'].includes(key)||key.startsWith('see-')||key.startsWith('lane-'))
+   if(!keep)closeLine()
+ }
  const s=plans[focus],other=1-focus
+ if((key==='likely'||key==='pressure')&&model.action?.team===1&&!referenceMode){
+   s.rivalStyle=key==='pressure'?'pressure':'read'
+   selected='';preferredLane=null;show();return
+ }
+ if(privateDB&&!referenceMode&&labAction(key,s))return
+ if(key==='composition'){compositionDialog(s);return}
  if(['undo','redo','clear','new','demo','tab-0','tab-1','go-prepare','go-adjust','blind','import','exitblind','branch'].includes(key))clearLock()
+ if(key==='testown'&&!turn(s)&&!plans[other]&&ending[focus]===null&&!blind){
+   change('branch');change('undo')
+   if(turn(plans[focus])?.team===1)change('undo')
+   return
+ }
  if(key==='testfinish'&&!turn(s)&&!plans[other]&&ending[focus]===null){
    change('branch');change('undo');return
  }
@@ -3843,7 +4481,7 @@ function change(key){
  if(key==='reply'&&model.action?.team===1&&model.ranked.length&&!showPast){selected=model.ranked[0].name;change('commit');return}
  if(key==='contrast'){compareBranches();return}
  if(key==='blind'){launchHistorical();if(blind){view='draft';show()}return}
- if(key==='reveal'){if(blind&&(s.past.length>3||s.moves[blind.at]))blind.reveal=true;rehearsalLabel();return}
+ if(key==='reveal'){if(blind&&!blind.event&&(s.past.length>3||s.moves[blind.at]))blind.reveal=true;rehearsalLabel();return}
  if(key==='exitblind'){blind=null;recalc();selected='';show();return}
  if(blind&&['format','clear','first','blue','new','demo'].includes(key)){
    if(!confirm('Leave the historical cutoff and use the complete sample?'))return
@@ -3980,6 +4618,12 @@ if(view==='prepare'&&allGames.length){
  if(teams.every(name=>allGames.filter(g=>g.patch===p&&g.teams.some(t=>t.name===name)).length>=5)){dataOptions.patch=p;recalc()}
 }
 show()
+if(worldsMode){
+ document.body.classList.add('worlds')
+ document.querySelector('#tools [data-act=demo]').hidden=true
+ rivalIntro()
+}
+if(privateDB&&location.hash==='#openings')openingPicker()
 if(location.hash==='#audio')soundPanel()
 if(location.hash==='#voice'){view='draft';show();offerMic()}
 </script><script type="application/octet-stream" id="fifth-vosk-runtime" data-lazy></script>
